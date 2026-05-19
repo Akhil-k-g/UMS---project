@@ -1,0 +1,60 @@
+<%- include('../layout/header.ejs') %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-lg p-4 rounded-4" style="width: 400px;">
+
+        <!-- Heading -->
+
+        <h1 class="text-center text-primary mb-4">
+            Reset Password
+        </h1>
+
+        <!-- Form -->
+
+        <form action="" method="post">
+
+            <div class="mb-4 position-relative">
+
+    <input 
+        type="password"  
+        name="password"  
+        class="form-control form-control-lg" 
+        placeholder="Enter Password" 
+        required
+    >
+
+    <span 
+        class="toggle-password"
+        style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; color:gray;"
+    >
+        👁️
+    </span>
+
+</div>
+
+            <!-- Hidden User ID -->
+
+            <input 
+                type="hidden" 
+                name="user_id" 
+                value="<%= user_id %>"
+            >
+
+            <div class="d-grid">
+
+                <input 
+                    type="submit" 
+                    value="Reset Password"
+                    class="btn btn-primary btn-lg"
+                >
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include('../layout/footer.ejs') %>

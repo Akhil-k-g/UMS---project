@@ -1,0 +1,203 @@
+<%- include("../layout/header.ejs") %>
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="fw-bold" style="color:#0f172a;">
+            Admin Dashboard
+        </h1>
+
+        <a 
+            href="/admin/new-user"
+            class="btn btn-success"
+        >
+            Add New User
+        </a>
+
+    </div>
+
+    <!-- Message -->
+
+    <% if(typeof message !== "undefined"){ %>
+
+        <div class="alert alert-info text-center">
+            <%= message %>
+        </div>
+
+    <% } %>
+
+    <!-- User Table -->
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle text-center">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Image</th>
+                        <th>Verified</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% if(users.length > 0){ %>
+
+                        <% for(let i = 0; i < users.length; i++){ %>
+
+                            <tr>
+
+                                <td>
+                                    <%= users[i].name %>
+                                </td>
+
+                                <td>
+                                    <%= users[i].email %>
+                                </td>
+
+                                <td>
+                                    <%= users[i].mobile %>
+                                </td>
+
+                                <td>
+
+                                    <img 
+                                        src="/userimages/<%= users[i].image %>"
+                                        width="70"
+                                        height="70"
+                                        class="rounded-circle border"
+                                        alt="<%= users[i].image %>"
+                                    >
+
+                                </td>
+
+                                <td>
+
+                                    <% if(users[i].is_verified === 1){ %>
+
+                                        <span class="badge bg-success">
+                                            Verified
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="badge bg-danger">
+                                            Not Verified
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                                <td>
+
+                                    <a 
+                                        href="/admin/edit-user?id=<%= users[i]._id %>"
+                                        class="btn btn-primary btn-sm"
+                                    >
+                                        Edit
+                                    </a>
+
+                                </td>
+
+                                <td>
+
+                                    <a 
+                                        href="/admin/delete-user?id=<%= users[i]._id %>"
+                                        class="btn btn-danger btn-sm"
+                                    >
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% } %>
+
+                    <% } else { %>
+
+                        <tr>
+
+                            <td colspan="7">
+                                No Users Found
+                            </td>
+
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Home Button -->
+
+    <div class="text-center mt-4">
+
+        <a 
+            href="/admin/home"
+            class="btn btn-secondary"
+        >
+            Go To Home
+        </a>
+
+
+        
+<!-- Pagination -->
+<div class="text-center mt-4">
+
+  <!-- Previous button -->
+  <% if(currentPage > 1){ %>
+    <a href="/admin/Dashboard?page=<%= currentPage - 1 %>" class="btn btn-secondary">
+      Previous
+    </a>
+  <% } %>
+
+  <!-- Page numbers  -->
+  <% for(let i = 1; i <= totalPages; i++){ %>
+    <a href="/admin/Dashboard?page=<%= i %>" class="btn btn-outline-primary">
+      <%= i %>
+    </a>
+  <% } %>
+
+  <!-- Next button -->
+  <% if(currentPage < totalPages){ %>
+    <a href="/admin/Dashboard?page=<%= currentPage + 1 %>" class="btn btn-secondary">
+      Next
+    </a>
+  <% } %>
+
+</div>
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+
+
+<%- include("../layout/footer.ejs") %>

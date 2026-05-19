@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+
+        <!-- Welcome Heading -->
+
+        <div class="text-center mb-5">
+
+            <h1 class="text-primary">
+                Welcome, <%= user.name %>
+            </h1>
+
+        </div>
+
+        <!-- Profile Card -->
+
+        <div class="card shadow-lg mx-auto rounded-4" style="max-width: 500px;">
+
+            <div class="card-body text-center p-5">
+
+                <!-- User Image -->
+
+                <img 
+                    src="/userimages/<%= user.image %>" 
+                    width="120"
+                    height="120"
+                    class="rounded-circle border border-3 border-primary mb-4"
+                    alt="<%= user.image %>"
+                >
+
+                <!-- User Details -->
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Email</th>
+                        <td><%= user.email %></td>
+                    </tr>
+
+                    <tr>
+                        <th>Mobile</th>
+                        <td><%= user.mobile %></td>
+                    </tr>
+
+                    <tr>
+                        <th>Verified</th>
+
+                        <td>
+
+                            <% if(user.is_verified === 1){ %>
+
+                                <span class="badge bg-success">
+                                    Verified
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-danger">
+                                    Not Verified
+                                </span>
+
+                            <% } %>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+                <!-- Buttons -->
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+
+                    <a 
+                        href="/edit?id=<%= user._id %>"
+                        class="btn btn-primary"
+                    >
+                        Edit Profile
+                    </a>
+
+                    <a 
+                        href="/Logout"
+                        class="btn btn-danger"
+                    >
+                        Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

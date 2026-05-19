@@ -1,0 +1,89 @@
+<%- include("../layout/header.ejs") %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 420px; background-color:#ffffff;">
+
+        <!-- Message -->
+
+        <% if(typeof message !== "undefined"){ %>
+
+            <div class="alert alert-warning text-center rounded-3">
+                <%= message %>
+            </div>
+
+        <% } %>
+
+        <!-- Heading -->
+
+        <h1 class="text-center mb-4 fw-bold" style="color:#0f172a;">
+            Admin Login
+        </h1>
+
+        <!-- Form -->
+
+        <form action="/admin" method="post">
+
+            <div class="mb-3">
+
+                <input 
+                    type="email" 
+                    name="email" 
+                    class="form-control form-control-lg border-secondary-subtle"
+                    placeholder="Enter Email"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-4 position-relative">
+
+    <input 
+        type="password"  
+        name="password"  
+        class="form-control form-control-lg" 
+        placeholder="Enter Password" 
+        required
+    >
+
+    <span 
+        class="toggle-password"
+        style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; color:gray;"
+    >
+        👁️
+    </span>
+
+</div>
+
+            <div class="d-grid">
+
+                <input 
+                    type="submit" 
+                    value="Login"
+                    class="btn btn-lg"
+                    style="background-color:#0f766e; color:white;"
+                >
+
+            </div>
+
+        </form>
+
+        <!-- Link -->
+
+        <div class="text-center mt-4">
+
+            <a 
+                href="/admin/forget"
+                class="text-decoration-none fw-semibold"
+                style="color:#0f766e;"
+            >
+                Forget Password?
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("../layout/footer.ejs") %>

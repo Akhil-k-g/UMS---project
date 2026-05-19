@@ -1,0 +1,145 @@
+<%- include('../layout/header.ejs') %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow p-4 rounded-4" style="width: 450px;">
+
+        <h1 class="text-center mb-4 text-primary">
+            User Registration
+        </h1>
+
+        <!-- Success Message -->
+
+        <% if(typeof message !== "undefined"){ %>
+
+            <div class="alert alert-success text-center">
+                <%= message %>
+            </div>
+
+        <% } %>
+
+        <div id="errorMsg" class="alert alert-danger text-center d-none"></div>
+
+        <form action="/register" id="registerForm" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+
+                <input type="text" name="name" class="form-control" placeholder="Enter Name"  >
+
+            </div>
+
+            <div class="mb-3">
+
+                <input 
+                    type="email" name="email" class="form-control"   placeholder="Enter Email"  >
+
+            </div>
+
+            <div class="mb-3">
+
+                <input 
+                    type="text" name="mno"  class="form-control" placeholder="Enter Mobile Number"   >
+
+            </div>
+
+            <div class="mb-3">
+
+                <input 
+                    type="file"  name="image" class="form-control" >
+
+            </div>
+
+            <div class="mb-4 position-relative">
+
+        <input 
+        type="password" 
+        name="password" 
+        id="password"
+        class="form-control" 
+        placeholder="Enter Password"
+       >
+
+    <!-- Eye Button -->
+
+     <span 
+        class="toggle-password"
+        style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; color:gray;"
+    >
+        👁️
+    </span>
+
+
+     </div>
+
+            <div class="d-grid">
+
+                <input 
+                    type="submit" value="Register" class="btn btn-primary btn-lg">
+
+            </div>
+
+        </form>
+
+        
+    </div>
+
+</div>
+
+
+//for validation
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const errorBox = document.getElementById("errorMsg");
+    errorBox.classList.add("d-none");
+
+    let errors = [];
+
+    const name = this.name.value.trim();
+    const email = this.email.value.trim();
+    const mno = this.mno.value.trim();
+    const password = this.password.value.trim();
+    const image = this.image.files.length;
+
+    // NAME
+    if (!name) {
+        errors.push("Name is required");
+    }
+
+    // EMAIL
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push("Enter a valid email");
+    }
+
+    // MOBILE
+    if (mno && !/^[0-9]{10}$/.test(mno)) {
+        errors.push("Mobile number must be 10 digits");
+    }
+  
+    // PASSWORD
+    if (password.length < 6) {
+        errors.push("Password must be at least 6 characters");
+    }
+
+    // IMAGE
+    if (image === 0) {
+        errors.push("Please upload an image");
+    }
+
+    // SHOW ERRORS OR SUBMIT
+    if (errors.length > 0) {
+        errorBox.innerHTML = errors.join("<br>");
+        errorBox.classList.remove("d-none");
+    } else {
+        this.submit();
+    }
+});
+
+
+
+</script>
+
+
+<%- include('../layout/footer.ejs') %>

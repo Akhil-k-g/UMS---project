@@ -1,0 +1,25 @@
+
+<script src="/js/bootstrap.bundle.min.js"> </script>
+
+
+<script>
+    
+    // Works for any password field with class "toggle-password"
+    document.querySelectorAll(".toggle-password").forEach(function(toggle) {
+        toggle.addEventListener("click", function() {
+            const input = this.previousElementSibling; // get the input next to it
+            if(input.type === "password"){
+                input.type = "text";
+                this.textContent = "🙈";
+            } else {
+                input.type = "password";
+                this.textContent = "👁️";
+            }
+        });
+    });
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<%- include('../layout/header.ejs') %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 420px;">
+
+        <!-- Heading -->
+
+        <h1 class="text-center fw-bold mb-4" style="color:#0f172a;">
+            Reset Password
+        </h1>
+
+        <!-- Message -->
+
+        <% if(typeof message !== "undefined"){ %>
+
+            <div class="alert alert-info text-center">
+                <%= message %>
+            </div>
+
+        <% } %>
+
+        <!-- Form -->
+
+        <form action="" method="post">
+
+            <div class="mb-4">
+
+                <input 
+                    type="email" 
+                    name="email"
+                    class="form-control form-control-lg"
+                    placeholder="Enter Email"
+                    required
+                >
+
+            </div>
+
+            <!-- Submit Button -->
+
+            <div class="d-grid">
+
+                <input 
+                    type="submit" 
+                    value="Send Email"
+                    class="btn btn-primary btn-lg"
+                >
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include('../layout/footer.ejs') %>

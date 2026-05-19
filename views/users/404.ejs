@@ -1,0 +1,27 @@
+ <%-  include('../layout/header.ejs')  %>
+<h1>
+ <%= message %>
+</h1>
+  <%-  include('../layout/footer.ejs')  %><%- include('../layout/header.ejs') %>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+    <div class="card shadow-lg p-5 rounded-4 text-center" style="max-width: 500px;">
+
+        <!-- Error Code -->
+
+        <h1 class="display-1 text-danger fw-bold">
+            404
+        </h1>
+
+        <!-- Message -->
+
+        <h3 class="mb-4 text-secondary">
+            <%= message %>
+        </h3>
+
+        </div>
+
+</div>
+
+<%- include('../layout/footer.ejs') %>
